@@ -11,9 +11,11 @@ import com.google.firebase.internal.NonNull;
 import org.springframework.boot.Banner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.context.annotation.Bean;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.servlet.handler.SimpleUrlHandlerMapping;
 import org.threeten.bp.LocalDate;
 import org.threeten.bp.format.DateTimeFormatter;
 
@@ -38,10 +40,13 @@ public class CalendarApplication {
 
 	@GetMapping("/")
 	public static String home(Model model) throws IOException, ExecutionException, InterruptedException {
+
 		LocalDate localDate = LocalDate.now();
 		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd MMM", Locale.ENGLISH);
+
 		String newDay = localDate.format(formatter);
 		model.addAttribute("localDate",newDay);
+
 
 		Firebase firebase = new Firebase();
 		firebase.create();
@@ -58,6 +63,22 @@ public class CalendarApplication {
 	public String about(){
 		return "about.html";
 	}    
+
+
+	@GetMapping("/calendar.html")
+	public String calendar(Model model){
+
+		LocalDate localDate = LocalDate.now();
+
+		DateTimeFormatter formatter_luna = DateTimeFormatter.ofPattern("MMMM", Locale.ENGLISH);
+
+		String luna = localDate.format(formatter_luna);
+		System.out.println(luna);
+
+		 model.addAttribute("luna", luna);
+
+		return "calendar.html";
+	}
 
 
 

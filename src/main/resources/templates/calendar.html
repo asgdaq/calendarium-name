@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <meta charset="utf-8" />
+        <link href="https://fonts.googleapis.com/css2?family=Playfair:ital,opsz,wght@0,5..1200,300..900;1,5..1200,300..900&display=swap" rel="stylesheet">
+
+        <title>Title</title>
+    </head>
+
+    <body style=" background-color: #f5eae1;
+            font-family: 'Playfair', serif;
+            color: #48271d;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 25px;
+            overflow-x: hidden;
+            overflow-y: auto;">
+
+    <a href="/" style="text-decoration: none;color: #48271d;font-weight: 600; font-size: 23px; font-family: 'Playfair', Helvetica;cursor: pointer;">
+        Calendarium.
+    </a>
+
+    <div th:text="${luna}"></div>
+
+
+
+    </body>
+</html>
