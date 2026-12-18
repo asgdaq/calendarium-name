@@ -24,30 +24,60 @@
     </a>
 
     <div>
-        <form style="text-align:center;" th:action="@{/index.html}" method="get">
+        <form action="/index" method="post" style="text-align:center;">
             <label>
-                <select name="luna" style="appearance: none !important; -webkit-appearance: none !important; -moz-appearance: none !important;
+                <select name="luna_noua" style="appearance: none !important; -webkit-appearance: none !important; -moz-appearance: none !important;
                        background: transparent !important; border: none !important; outline: none !important;
                        font-size:40px; margin: 0 auto;
                          font-weight: bold;color: #48271d;font-family: 'Playfair', Helvetica;
                          cursor: pointer; padding: 0;">
-
-                        <option value="January" th:selected="${luna == 'January'}">January</option>
-                        <option value="February" th:selected="${luna == 'February'}">February</option>
-                        <option value="March" th:selected="${luna == 'March'}">March</option>
-                        <option value="April" th:selected="${luna == 'April'}">April</option>
-                        <option value="May" th:selected="${luna == 'May'}">May</option>
-                        <option value="June" th:selected="${luna == 'June'}">June</option>
-                        <option value="July" th:selected="${luna == 'July'}">July</option>
-                        <option value="August" th:selected="${luna == 'August'}">August</option>
-                        <option value="September" th:selected="${luna == 'September'}">September</option>
-                        <option value="October" th:selected="${luna == 'October'}">October</option>
-                        <option value="November" th:selected="${luna == 'November'}">November</option>
-                        <option value="December" th:selected="${luna == 'December'}">December</option>
+                    <option th:each="luna_selectata : ${lunile}"
+                            th:value="${luna_selectata}"
+                            th:text="${luna_selectata}">decembrie</option>
 
                 </select>
             </label>
-            <label>
+
+            <p style="color: #48271d;font-family: 'Playfair', Helvetica; font-size:10px;text-align:center;margin-top: -3px; ">
+                Click on the month and year to  change them :)</p>
+
+            <br>
+            <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 15px; width:750px; text-align:center;margin: 0 auto; font-size:25px">
+                <a th:each="entry: ${list}" th:text="${entry}"
+                   style="text-decoration:none;color: #48271d; padding: 12px;
+                 border: 1px solid transparent; text-align: center; border-radius: 6px;"
+                   th:href="@{/index(data=${entry}, luna_noua_selectata=${luna_selectata})}">
+                </a>
+
+            </div>
+
+        </form>
+        <!----<p style="color: #48271d;font-family: 'Playfair', Helvetica; font-size:10px;text-align:center;margin-top: -3px; ">
+            Click on the month and year to  change them :)</p>
+
+        <br>
+        <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 15px; width:750px; text-align:center;margin: 0 auto; font-size:25px">
+            <a th:each="entry: ${list}" th:text="${entry}"
+                 style="text-decoration:none;color: #48271d; padding: 12px;
+                 border: 1px solid transparent; text-align: center; border-radius: 6px;"
+               th:href="@{/index(data=${entry}, luna_noua=${lunaCurenta})}">
+            </a>
+
+        </div>--->
+
+    </div>
+
+
+
+
+
+
+    </body>
+</html>
+
+
+<!---------
+ <label>
                 <select name="an" style="appearance: none !important; -webkit-appearance: none !important; -moz-appearance: none !important;
                        background: transparent !important; border: none !important; outline: none !important;
                        font-size:40px; margin: 0 auto;
@@ -66,26 +96,21 @@
                     <option value="2032" th:selected="${an == '2032' or an == 2032}">2032</option>
                 </select>
             </label>
-        </form>
-
-        <p style="color: #48271d;font-family: 'Playfair', Helvetica; font-size:10px;text-align:center;margin-top: -3px; ">
-            Click on the month and year to  change them :)</p>
-
-        <br>
-        <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 15px; width:750px; text-align:center;margin: 0 auto; font-size:25px">
-            <a th:each="entry: ${list}" th:text="${entry}"
-                 style="text-decoration:none;color: #48271d; padding: 12px;
-                 border: 1px solid transparent; text-align: center; border-radius: 6px;"
-               th:href="@{/index(data=${entry})}">
-            </a>
-        </div>
-
-    </div>
+             <option th:value="January"   th:selected="${luna == 'January'}">January</option>                        <option th:value="${luna_noua_selectata}" th:selected="${luna == 'February'}">February</option>
+                        <option th:value="${February}" th:selected="${luna == 'February'}">March</option>
+                        <option value="luna_noua_selectata" th:selected="${luna == 'April'}">April</option>
+                        <option value="luna_noua_selectata" th:selected="${luna == 'May'}">May</option>
+                        <option value="June" th:selected="${luna == 'June'}">June</option>
+                        <option value="July" th:selected="${luna == 'July'}">July</option>
+                        <option value="August" th:selected="${luna == 'August'}">August</option>
+                        <option value="September" th:selected="${luna == 'September'}">September</option>
+                        <option value="October" th:selected="${luna == 'October'}">October</option>
+                        <option th:value="luna_noua_selectata" th:selected="${luna == 'November'}">November</option>
+                        <option th:value="luna_noua_selectata" th:selected="${luna == 'December'}">December</option>
 
 
 
 
+            ------>
 
 
-    </body>
-</html>

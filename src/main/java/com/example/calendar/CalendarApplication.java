@@ -90,11 +90,19 @@ public class CalendarApplication {
         ArrayList<String> list = calendarTest.genereaza_vizual_luna();
         model.addAttribute("list",list);
 
+
+		List<String> lunile = new ArrayList<>(List.of(
+				"January", "February", "March", "April",
+				"May", "June", "July", "August",
+				"September", "October", "November", "December"));
+
+		model.addAttribute("lunile",lunile);
+
 		return "calendar.html";
 	}
 
 	@RequestMapping("/index")
-	public String index(@RequestParam("data") String zi,  @RequestParam(name = "luna", required = false) String luna,
+	public String index(@RequestParam("data") String zi,  @RequestParam("luna_noua_selectata") String luna,
 						@RequestParam(name = "an", required = false) Integer an){
 
 		if (luna == null || luna.isBlank()) {
